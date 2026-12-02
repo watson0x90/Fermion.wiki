@@ -1,6 +1,6 @@
 # Your First Session
 
-1. In the **Session** sidebar, leave **Device** on `local`, open the **Process** list and pick a process. (Or find it in the [Process tree](Inspector#process-tree).)
+1. Open the **Session** tab and leave **Device** on `local`. Your target is in the process tree there — **Filter** narrows it by name or PID.
 2. Write a script in the **Editor**, for example:
 
    ```js
@@ -14,13 +14,13 @@
    });
    ```
 
-3. Press **Attach**. Fermion attaches to the process and loads the script; what it prints appears in **Output**.
-4. Edit the script and press **Reload** (in the Editor toolbar or the sidebar, or `Ctrl-T`) to load the new version without detaching.
-5. Press **Detach** when you are done.
+3. Attach from the tree: hover your target's row and press **Attach**, or double-click it. Fermion attaches to the process and loads the editor's script; what it prints appears in **Output**.
+4. Edit the script and press **Reload** (in the Editor toolbar, in the status bar, or `Ctrl-T`) to load the new version without detaching.
+5. Press **Detach** in the status bar when you are done.
 
 ## Spawning a program
 
-To start a program under Frida instead of attaching to a running one, fill in **Spawn new** in the sidebar (executable path and optional arguments). The process is started suspended, the script is loaded and your [hooks](Hooks) are placed, and then it is resumed, so everything is in place before its first instruction runs.
+To start a program under Frida instead of attaching to a running one, fill in **Spawn new** in the Session tab (executable path and optional arguments). The process is started suspended, the script is loaded and your [hooks](Hooks) are placed, and then it is resumed, so everything is in place before its first instruction runs.
 
 Arguments are separated by spaces; put quotes around one that contains spaces (`--file "C:\My Files\a.txt"`). **Options** adds:
 
@@ -28,11 +28,11 @@ Arguments are separated by spaces; put quotes around one that contains spaces (`
 | --- | --- |
 | **Environment** | Variables for the program, one `NAME=value` per line, added to the environment it would get anyway. Lines starting with `#` are ignored. |
 | **Working directory** | The directory the program starts in. |
-| **Start suspended** | Leaves the program suspended after the script and hooks are in place. Add hooks, look around in the Inspector, then press **Resume** in the sidebar to let it run. |
+| **Start suspended** | Leaves the program suspended after the script and hooks are in place. Add hooks, look around in the Inspector, then press **Resume** in the Session tab to let it run. |
 
 ## Catching child processes
 
-**Catch child processes** (under Attach / Reload / Detach) holds any process the attached process starts, before it runs a single instruction. This is how you get into a helper, a sandboxed worker or an installer step that a program launches for you. Each caught child is shown in the sidebar with its command line, and waits for your choice:
+**Catch child processes** (the toggle in the Session tab) holds any process the attached process starts, before it runs a single instruction. This is how you get into a helper, a sandboxed worker or an installer step that a program launches for you. Each caught child is shown in the Session tab with its command line, and waits for your choice:
 
 - **Switch to it** moves the session to the child. The Editor's script is loaded and your hooks are placed while it is still suspended, and then it runs. Tick **Keep it suspended** to hold it until you press **Resume**, so you can add hooks or look around first. The process you were attached to carries on without Fermion.
 - **Let it run** releases it untouched; the session stays where it is.
@@ -43,7 +43,7 @@ A caught child is never left frozen: switching the box off, detaching, or the se
 
 ## When a session ends
 
-When a session ends, the sidebar says why (the process exited, you detached, the connection was lost) and offers to start it again. **Spawn again** starts the same program with the same arguments and options. **Attach again** attaches to the same process if it is still there, or to the only process with the same name if the program was restarted; if several processes share the name it asks you to pick one.
+When a session ends, the Session tab says why (the process exited, you detached, the connection was lost) and offers to start it again; the status bar also lights a **session ended** cue you can click to jump there. **Spawn again** starts the same program with the same arguments and options. **Attach again** attaches to the same process if it is still there, or to the only process with the same name if the program was restarted; if several processes share the name it asks you to pick one.
 
 ---
 

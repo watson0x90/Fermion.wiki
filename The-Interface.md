@@ -8,10 +8,9 @@ The window, the script editor, the Output pane, and the REPL.
 |---|---|
 | **Title bar** | Drag to move the window; minimize, maximize and close on the right. |
 | **Rail** (far left) | Switches the toolbox tab, and opens the Frida API reference, About and Settings. The top button expands it to show labels. |
-| **Session sidebar** | Device and process pickers, Attach / Reload / Detach, and Spawn new. |
-| **Toolbox** (centre) | Tabs: **Editor**, **REPL**, **Hooks**, **Graph**, **Process tree**, **Inspector**. |
+| **Toolbox** (centre) | Tabs: **Editor**, **REPL**, **Hooks**, **Graph**, **Session**, **Inspector**. The **Session** tab holds the device and target pickers, Spawn new, and the live-session controls (see [Session](Inspector#session)). |
 | **Output** (right) | Everything the script prints, with filters and search. Can be detached into its own window. |
-| **Status bar** | Device, attached PID, whether a script is loaded, trace on/off, message count. |
+| **Status bar** | Device, attached PID, whether a script is loaded, trace on/off, message count, and the **Reload** and **Detach** buttons. A cue lights here when a caught child, a suspended process or an ended session needs you; click it to open the Session tab. |
 
 ## Editor
 

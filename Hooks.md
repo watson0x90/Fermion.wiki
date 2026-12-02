@@ -68,4 +68,4 @@ Things to know:
 
 ---
 
-Next: **[Inspector](Inspector)** for the process tree and the views of a running target.
+Next: **[Inspector](Inspector)** for the Session tab and the views of a running target.

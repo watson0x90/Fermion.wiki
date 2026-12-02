@@ -23,7 +23,7 @@ Run that from the `Fermion` folder, or grab a pre-built package from the [releas
 | [Your First Session](Your-First-Session) | Attaching or spawning, loading a script, catching child processes |
 | [The Interface](The-Interface) | The window layout, the Editor (TypeScript, packages), Output, the REPL |
 | [Hooks](Hooks) | Hooking functions without a script, Windows presets, how hooks behave |
-| [Inspector](Inspector) | The process tree and the Inspector: modules, memory, disassembly, coverage, watch, heap, strings, references, threads, bookmarks |
+| [Inspector](Inspector) | The Session tab (device, Spawn, process tree) and the Inspector views: modules, memory, disassembly, coverage, watch, heap, strings, references, threads, bookmarks |
 | [The .NET Tab](The-.NET-Tab) | Inspecting managed programs: search, browse, hook, static values, export |
 | [Graph](Graph) | Tracing an exported function and drawing what it calls |
 | [Remote &amp; USB Devices](Remote-and-USB-Devices) | Reaching a `frida-server` over USB or the network |

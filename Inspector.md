@@ -1,14 +1,22 @@
 # Inspector
 
-The [Process tree](#process-tree) finds a process to attach to; the [Inspector](#inspector-views) is a set of views of the process you are attached to — its modules, memory, disassembly, threads, and more.
+The [Session](#session) tab is where you pick a target and manage the live session; the [Inspector](#inspector-views) is a set of views of the process you are attached to — its modules, memory, disassembly, threads, and more.
 
-## Process tree
+## Session
+
+The **Session** tab is where you choose what to instrument and manage the live session. From top to bottom it has the **Device** picker (`local`, or a USB device or remote `frida-server`; see [Remote &amp; USB Devices](Remote-and-USB-Devices)), **Spawn new** for starting a program under Frida, the live-session controls (caught children, a suspended process's **Resume**, and, when a session ends, why and how to start it again), and the process tree that is the primary way to pick a target.
+
+![The Session tab: the device bar, Spawn new, and the process tree](https://raw.githubusercontent.com/watson0x90/Fermion/master/Images/fermion-session.png)
+
+Reload and Detach, and a cue for any session state that needs you, live in the [status bar](The-Interface#the-window) rather than here, so they are reachable from every tab.
+
+### The process tree
 
 The processes on the selected device as a parent → child tree, so you can tell which `chrome.exe` is which.
 
 - **Filter** by name or PID. Parents of a match stay visible for context.
 - Click the arrow on a row to collapse or expand its children.
-- **Attach** from a row with its button (shown on hover) or by double-clicking it. This does the same as Attach in the sidebar.
+- **Attach** from a row with its button (shown on hover) or by double-clicking it.
 - The attached process is highlighted. **Only ancestry** narrows the tree to that process, its parents and its children.
 - **Refresh** re-reads the list. A device that does not report parent PIDs gets a flat list and a note saying so.
 
